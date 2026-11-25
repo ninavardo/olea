@@ -9,9 +9,9 @@ type Props = {
 export function MapEmbed({ className = '' }: Props) {
   const { t } = usePreferences()
   const [loaded, setLoaded] = useState(false)
-  const query = siteMeta.contact.addressQuery
-  const embedSrc = getMapsEmbedUrl(query)
-  const directionsHref = getMapsDirectionsUrl(query)
+  const { addressQuery, lat, lng } = siteMeta.contact
+  const embedSrc = getMapsEmbedUrl(lat, lng)
+  const directionsHref = getMapsDirectionsUrl()
 
   return (
     <div className={className}>
@@ -27,7 +27,7 @@ export function MapEmbed({ className = '' }: Props) {
           </button>
         ) : (
           <iframe
-            title={`Map showing ${siteMeta.fullName} at ${query}`}
+            title={`Map showing ${siteMeta.fullName} at ${addressQuery}`}
             src={embedSrc}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"

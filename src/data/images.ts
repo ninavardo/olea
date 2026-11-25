@@ -1,7 +1,6 @@
 /**
- * All image URLs and paths live here.
- * Drop Olea's real photos into src/assets/ and update the paths below.
- * Placeholders match studio services: face, laser, nails, lashes, massage.
+ * Local studio photos live in /public/photos (named by service).
+ * Gallery shots live in /public/photos/gallery (unique, no duplicates).
  */
 
 export type SiteImage = {
@@ -11,6 +10,24 @@ export type SiteImage = {
   height?: number
 }
 
+const photos = {
+  injections: '/photos/injections.jpg',
+  laser: '/photos/laser.png',
+  lashesBrows: '/photos/lashes_brows.jpg',
+  manicure: '/photos/manicure.jpg',
+} as const
+
+const gallery = {
+  laserLegs: '/photos/gallery/laser-legs.png',
+  nailsFinished: '/photos/gallery/nails-finished.png',
+  massage: '/photos/gallery/massage.jpg',
+  injectionsClinic: '/photos/gallery/injections-clinic.jpg',
+  brows: '/photos/gallery/brows.jpg',
+  manicureProcess: '/photos/gallery/manicure-process.jpg',
+  injectionsLips: '/photos/gallery/injections-lips.jpg',
+  laserCloseup: '/photos/gallery/laser-closeup.jpg',
+} as const
+
 export const images = {
   hero: {
     src: 'https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=2000&q=80',
@@ -19,125 +36,131 @@ export const images = {
     height: 1333,
   },
   intro: {
-    src: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1200&q=80',
-    alt: 'Clean manicure detail with soft neutral polish',
-    width: 1200,
-    height: 1500,
+    src: photos.manicure,
+    alt: 'Manicure and nail care at Olea',
+    width: 682,
+    height: 1024,
   },
   rituals: {
-    face: {
-      src: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=900&q=80',
-      alt: 'Facial cleansing and skin care',
-      width: 900,
-      height: 1100,
+    injections: {
+      src: photos.injections,
+      alt: 'Injections at Olea Aesthetic & Beauty',
+      width: 574,
+      height: 1024,
     },
     laser: {
-      src: 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=900&q=80',
-      alt: 'Modern aesthetic treatment room for laser care',
+      src: photos.laser,
+      alt: 'Diode laser hair removal at Olea',
+      width: 564,
+      height: 845,
+    },
+    skincare: {
+      src: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=900&q=80',
+      alt: 'Skincare and aesthetic facial treatment',
       width: 900,
       height: 1100,
     },
     nails: {
-      src: 'https://images.unsplash.com/photo-1631730486572-226b1e126218?auto=format&fit=crop&w=900&q=80',
-      alt: 'Manicure and pedicure nail care',
-      width: 900,
-      height: 1100,
+      src: photos.manicure,
+      alt: 'Manicure and nail care at Olea',
+      width: 682,
+      height: 1024,
     },
-    brows: {
-      src: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=900&q=80',
-      alt: 'Brow and lash lamination detail',
-      width: 900,
-      height: 1100,
+    lashes: {
+      src: photos.lashesBrows,
+      alt: 'Eyelashes and eyebrows at Olea',
+      width: 682,
+      height: 1024,
     },
-    body: {
-      src: 'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80',
-      alt: 'Massage table prepared for body treatments',
-      width: 900,
-      height: 1100,
+    massage: {
+      src: gallery.massage,
+      alt: 'Relaxing massage at Olea',
+      width: 682,
+      height: 1024,
     },
   },
   gallery: [
     {
-      src: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1000&q=80',
-      alt: 'Polished nails in soft daylight',
+      src: gallery.injectionsClinic,
+      alt: 'Injection treatment at Olea',
     },
     {
-      src: 'https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=1000&q=80',
-      alt: 'Facial care with calm, unhurried hands',
+      src: gallery.laserLegs,
+      alt: 'Diode laser hair removal at Olea',
     },
     {
-      src: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1000&q=80',
-      alt: 'Brow and lash tools beside a mirror',
+      src: gallery.brows,
+      alt: 'Eyebrow grooming at Olea',
     },
     {
-      src: 'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1000&q=80',
-      alt: 'Spa towels ready for massage',
+      src: gallery.nailsFinished,
+      alt: 'Manicure result at Olea',
     },
     {
-      src: 'https://images.unsplash.com/photo-1631730486572-226b1e126218?auto=format&fit=crop&w=1000&q=80',
-      alt: 'Soft nail detail after manicure',
+      src: gallery.massage,
+      alt: 'Massage at Olea',
     },
     {
-      src: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1000&q=80',
-      alt: 'Treatment bed dressed for facial care',
+      src: gallery.manicureProcess,
+      alt: 'Manicure in progress at Olea',
     },
     {
-      src: 'https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=1000&q=80',
-      alt: 'Hands receiving oil care during a treatment',
+      src: gallery.injectionsLips,
+      alt: 'Lip injection treatment at Olea',
     },
     {
-      src: 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1000&q=80',
-      alt: 'Clean aesthetic studio for laser epilation',
+      src: gallery.laserCloseup,
+      alt: 'Laser epilation close-up at Olea',
     },
     {
-      src: 'https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=1000&q=80',
-      alt: 'Skincare products used in facial treatments',
+      src: photos.injections,
+      alt: 'Injections at Olea Aesthetic & Beauty',
     },
     {
-      src: 'https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=1000&q=80',
-      alt: 'Creams and cotton pads for facial cleansing',
+      src: photos.laser,
+      alt: 'Diode laser hair removal session at Olea',
     },
     {
-      src: 'https://images.unsplash.com/photo-1607779097040-26be259829fa?auto=format&fit=crop&w=1000&q=80',
-      alt: 'Nail polish bottles ready for manicure',
+      src: photos.lashesBrows,
+      alt: 'Eyelashes and eyebrows at Olea',
     },
     {
-      src: 'https://images.unsplash.com/photo-1560750588-73207b1ef5b8?auto=format&fit=crop&w=1000&q=80',
-      alt: 'Calm studio textures with soft shadows',
+      src: photos.manicure,
+      alt: 'Manicure and nail care at Olea',
     },
   ] as SiteImage[],
   instagram: [
     {
-      src: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=600&q=80',
-      alt: 'Instagram: manicure with clean polish',
+      src: gallery.injectionsLips,
+      alt: 'Instagram: injections at Olea',
     },
     {
-      src: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=600&q=80',
-      alt: 'Instagram: brow and lash care',
+      src: gallery.laserCloseup,
+      alt: 'Instagram: diode laser at Olea',
     },
     {
-      src: 'https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=600&q=80',
-      alt: 'Instagram: facial cleansing treatment',
+      src: gallery.brows,
+      alt: 'Instagram: brows and lashes at Olea',
     },
     {
-      src: 'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=600&q=80',
-      alt: 'Instagram: relaxing massage setup',
+      src: gallery.nailsFinished,
+      alt: 'Instagram: manicure at Olea',
     },
     {
-      src: 'https://images.unsplash.com/photo-1631730486572-226b1e126218?auto=format&fit=crop&w=600&q=80',
-      alt: 'Instagram: soft nail detail',
+      src: photos.injections,
+      alt: 'Instagram: aesthetic injections at Olea',
     },
     {
-      src: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=600&q=80',
-      alt: 'Instagram: calm facial treatment room',
+      src: photos.laser,
+      alt: 'Instagram: laser at Olea',
     },
   ] as SiteImage[],
   about: {
     story: {
-      src: 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1400&q=80',
-      alt: 'Olea studio treatment space in soft light',
-      width: 1400,
-      height: 900,
+      src: photos.laser,
+      alt: 'Olea studio treatment space',
+      width: 564,
+      height: 845,
     },
   },
 } as const

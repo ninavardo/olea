@@ -17,17 +17,25 @@ export default {
         },
       },
       fontFamily: {
-        // English: Libre Caslon Condensed (Google). Georgian: MCh NeoBau (local).
+        // EN: Libre Caslon Condensed. KA: BkAnbani (Georgian unicode-range only). RU: Cormorant.
         heading: [
           '"Libre Caslon Condensed"',
-          '"MCh NeoBau"',
+          '"Cormorant Garamond"',
+          '"BkAnbani"',
           'Georgia',
           'serif',
         ],
         body: [
           '"Libre Caslon Condensed"',
-          '"MCh NeoBau"',
+          '"Cormorant Garamond"',
+          '"BkAnbani"',
           'Georgia',
+          'serif',
+        ],
+        latin: [
+          '"Libre Caslon Condensed"',
+          'Georgia',
+          'Times New Roman',
           'serif',
         ],
       },

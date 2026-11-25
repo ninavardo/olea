@@ -1,6 +1,5 @@
 import { Button } from '../components/Button'
 import { OliveDivider } from '../components/OliveDivider'
-import { siteMeta } from '../data/site'
 import { usePreferences } from '../context/PreferencesContext'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 
@@ -20,8 +19,8 @@ export function NotFound() {
       <p className="text-base text-brand-ink/65">{t.notFound.body}</p>
       <div className="mt-8 flex flex-wrap justify-center gap-3">
         <Button to="/">{t.notFound.home}</Button>
-        <Button to={siteMeta.bookPath} variant="outline">
-          {t.bookCta}
+        <Button to="/contact" variant="outline">
+          {t.home.contactCta}
         </Button>
       </div>
     </div>

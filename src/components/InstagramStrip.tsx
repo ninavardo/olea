@@ -14,7 +14,7 @@ export function InstagramStrip() {
               target="_blank"
               rel="noreferrer"
               className="group block overflow-hidden rounded-sm focus-visible:outline-offset-4"
-              aria-label={`${t.social.instagram} — ${image.alt}`}
+              aria-label={`${t.social.instagram} - ${image.alt}`}
             >
               <img
                 src={image.src}

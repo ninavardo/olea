@@ -1,7 +1,6 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { Layout } from './components/Layout'
 import { About } from './pages/About'
-import { Book } from './pages/Book'
 import { Contact } from './pages/Contact'
 import { Gallery } from './pages/Gallery'
 import { Home } from './pages/Home'
@@ -18,7 +17,6 @@ export default function App() {
           <Route path="gallery" element={<Gallery />} />
           <Route path="about" element={<About />} />
           <Route path="contact" element={<Contact />} />
-          <Route path="book" element={<Book />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

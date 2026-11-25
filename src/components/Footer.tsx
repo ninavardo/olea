@@ -1,5 +1,3 @@
-import { useState } from 'react'
-import type { FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { siteMeta } from '../data/site'
 import { usePreferences } from '../context/PreferencesContext'
@@ -26,17 +24,11 @@ function FacebookIcon() {
 
 export function Footer() {
   const { t } = usePreferences()
-  const [email, setEmail] = useState('')
-
-  const onNewsletter = (e: FormEvent) => {
-    e.preventDefault()
-    setEmail('')
-  }
 
   return (
     <footer className="border-t border-brand-ink/10 bg-brand-secondary/30">
       <div className="mx-auto max-w-content px-5 py-16 md:px-8">
-        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-3">
           <div>
             <Logo />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-brand-ink/70">
@@ -53,11 +45,6 @@ export function Footer() {
               <p className="mt-3">
                 <a href={siteMeta.contact.phoneHref} className="hover:text-brand-primary">
                   {siteMeta.contact.phoneDisplay}
-                </a>
-              </p>
-              <p>
-                <a href={siteMeta.contact.emailHref} className="hover:text-brand-primary">
-                  {siteMeta.contact.email}
                 </a>
               </p>
             </address>
@@ -108,33 +95,6 @@ export function Footer() {
                 <FacebookIcon />
               </a>
             </div>
-          </div>
-
-          <div>
-            <h3 className="font-heading text-lg text-brand-ink">
-              {t.footer.newsletterLabel}
-            </h3>
-            <p className="mt-2 text-sm text-brand-ink/60">{t.footer.newsletterNote}</p>
-            <form onSubmit={onNewsletter} className="mt-4 flex flex-col gap-3" noValidate>
-              <label htmlFor="footer-email" className="sr-only">
-                Email
-              </label>
-              <input
-                id="footer-email"
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder={t.footer.newsletterPlaceholder}
-                className="w-full rounded-full border border-brand-ink/15 bg-brand-paper px-4 py-3 text-sm text-brand-ink placeholder:text-brand-ink/40"
-                autoComplete="email"
-              />
-              <button
-                type="submit"
-                className="rounded-full bg-brand-primary px-5 py-3 text-xs uppercase tracking-[0.16em] text-brand-cream transition-colors hover:bg-brand-ink hover:text-brand-paper"
-              >
-                {t.footer.newsletterJoin}
-              </button>
-            </form>
           </div>
         </div>
 

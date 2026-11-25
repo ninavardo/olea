@@ -53,7 +53,7 @@ export function About() {
         <div className="mx-auto max-w-content px-5 md:px-8">
           <Reveal>
             <SectionHeading
-              eyebrow="—"
+              eyebrow="-"
               title={about.philosophyHeading}
               align="center"
               className="mb-12"
@@ -76,7 +76,7 @@ export function About() {
           </ul>
           <Reveal>
             <div className="mt-16 text-center">
-              <Button to={siteMeta.bookPath}>{t.bookCta}</Button>
+              <Button to="/contact">{t.home.contactCta}</Button>
             </div>
           </Reveal>
         </div>

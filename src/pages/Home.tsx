@@ -12,12 +12,11 @@ import { usePreferences } from '../context/PreferencesContext'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 
 export function Home() {
-  const { t, lang } = usePreferences()
+  const { t } = usePreferences()
   useDocumentTitle(t.pages.home.title)
   const { hero } = t.home
   const heroImage = siteMeta.heroImage
   const introImage = siteMeta.introImage
-  const heroCaps = lang === 'en' ? 'uppercase tracking-[0.04em]' : 'tracking-normal'
 
   return (
     <>
@@ -36,24 +35,22 @@ export function Home() {
           aria-hidden="true"
         />
         <div className="relative mx-auto flex min-h-[88vh] max-w-content flex-col justify-end px-5 pb-16 pt-28 md:px-8 md:pb-24">
-          <p
-            className={`hero-text-shadow font-heading text-5xl font-bold leading-[0.95] text-white sm:text-6xl md:text-7xl lg:text-8xl ${heroCaps}`}
-          >
+          <p className="font-heading text-5xl font-bold leading-[0.95] text-white sm:text-6xl md:text-7xl lg:text-8xl">
             {hero.line1}
           </p>
-          <p className="hero-text-shadow mt-2 font-heading text-2xl italic font-normal text-white/95 sm:text-3xl md:text-4xl">
+          <p className="mt-2 font-heading text-2xl italic font-normal text-white/95 sm:text-3xl md:text-4xl">
             {hero.line2}
           </p>
-          <p className="hero-text-shadow mt-6 max-w-md text-base leading-relaxed text-white/90">
+          <p className="mt-6 max-w-md text-base leading-relaxed text-white/90">
             {hero.subline}
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-4">
-            <Button to={siteMeta.bookPath} size="lg">
+            <Button to="/contact" size="lg">
               {hero.primaryCta}
             </Button>
             <Link
               to="/treatments"
-              className="hero-text-shadow text-xs uppercase tracking-[0.18em] text-white underline-offset-4 hover:underline"
+              className="text-xs uppercase tracking-[0.18em] text-white underline-offset-4 hover:underline"
             >
               {hero.secondaryCta}
             </Link>
@@ -113,8 +110,6 @@ export function Home() {
                   <RitualCard
                     to={ritual.to}
                     name={copy.name}
-                    description={copy.description}
-                    fromPrice={copy.fromPrice}
                     image={ritual.image}
                     priority={i < 2}
                   />
@@ -132,10 +127,10 @@ export function Home() {
           </p>
           <div className="mt-10 flex justify-center">
             <Button
-              to={siteMeta.bookPath}
+              to="/contact"
               className="!bg-brand-cream !text-brand-primary hover:!bg-brand-secondary hover:!text-brand-ink"
             >
-              {t.bookCta}
+              {t.home.contactCta}
             </Button>
           </div>
         </Reveal>
@@ -226,11 +221,6 @@ export function Home() {
               <p className="mt-4">
                 <a href={siteMeta.contact.phoneHref} className="hover:text-brand-primary">
                   {siteMeta.contact.phoneDisplay}
-                </a>
-              </p>
-              <p>
-                <a href={siteMeta.contact.emailHref} className="hover:text-brand-primary">
-                  {siteMeta.contact.email}
                 </a>
               </p>
             </address>

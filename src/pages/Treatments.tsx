@@ -1,8 +1,8 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import { Button } from '../components/Button'
-import { OliveDivider } from '../components/OliveDivider'
 import { Reveal } from '../components/Reveal'
+import { RitualCard } from '../components/RitualCard'
 import { SectionHeading } from '../components/SectionHeading'
 import { siteMeta } from '../data/site'
 import { usePreferences } from '../context/PreferencesContext'
@@ -30,45 +30,22 @@ export function Treatments() {
         />
       </Reveal>
 
-      <div className="mt-16 space-y-20">
-        {Object.entries(t.treatments).map(([ritualId, group]) => (
-          <section key={ritualId} id={ritualId} className="scroll-mt-28">
-            <Reveal>
-              <div className="flex flex-wrap items-end justify-between gap-4">
-                <h2 className="font-heading text-3xl text-brand-ink md:text-4xl">
-                  {group.ritualName}
-                </h2>
-                <OliveDivider className="hidden sm:flex" />
+      <div className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+        {siteMeta.rituals.map((ritual, i) => {
+          const copy = t.rituals[ritual.id]
+          return (
+            <Reveal key={ritual.id} delayMs={i * 60}>
+              <div id={ritual.id} className="scroll-mt-28">
+                <RitualCard
+                  to={`/treatments#${ritual.id}`}
+                  name={copy.name}
+                  image={ritual.image}
+                  priority={i < 2}
+                />
               </div>
             </Reveal>
-
-            <ul className="mt-8 divide-y divide-brand-ink/10 border-y border-brand-ink/10">
-              {Object.entries(group.items).map(([id, item]) => (
-                <li
-                  key={id}
-                  className="flex flex-col gap-4 py-8 md:flex-row md:items-center md:justify-between"
-                >
-                  <div className="max-w-xl">
-                    <h3 className="font-heading text-2xl text-brand-ink">{item.name}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-brand-ink/65">
-                      {item.description}
-                    </p>
-                    <p className="mt-3 text-xs uppercase tracking-[0.16em] text-brand-ink/50">
-                      {item.duration} · {item.price}
-                    </p>
-                  </div>
-                  <Button
-                    to={`/book?treatment=${id}`}
-                    size="sm"
-                    className="shrink-0 self-start md:self-center"
-                  >
-                    {t.treatmentsPage.bookThis}
-                  </Button>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
+          )
+        })}
       </div>
 
       <Reveal>
@@ -78,10 +55,10 @@ export function Treatments() {
           </p>
           <div className="mt-6 flex justify-center">
             <Button
-              to={siteMeta.bookPath}
+              to="/contact"
               className="!bg-brand-cream !text-brand-primary hover:!bg-brand-secondary hover:!text-brand-ink"
             >
-              {t.bookCta}
+              {t.home.contactCta}
             </Button>
           </div>
         </div>

@@ -70,11 +70,6 @@ export function Contact() {
                 {siteMeta.contact.phoneDisplay}
               </a>
             </p>
-            <p>
-              <a href={siteMeta.contact.emailHref} className="hover:text-brand-primary">
-                {siteMeta.contact.email}
-              </a>
-            </p>
             <ul className="max-w-sm space-y-2 border-t border-brand-ink/10 pt-6">
               {t.contact.hours.map((row) => (
                 <li key={row.days} className="flex justify-between gap-4">
@@ -99,7 +94,7 @@ export function Contact() {
                 rel="noreferrer"
                 className="text-xs uppercase tracking-[0.16em] text-brand-primary underline-offset-4 hover:underline"
               >
-                Facebook
+                {t.social.facebook}
               </a>
             </div>
           </div>

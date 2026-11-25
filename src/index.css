@@ -2,37 +2,18 @@
 @tailwind components;
 @tailwind utilities;
 
-/* MCh NeoBau — Georgian (from typeface.ge) */
+/*
+  BkAnbani - Georgian only.
+  unicode-range keeps Latin brand text (e.g. Aesthetic & Beauty) on Libre Caslon,
+  so BkAnbani cannot remap Latin letters into fake Georgian glyphs.
+*/
 @font-face {
-  font-family: 'MCh NeoBau';
-  src: url('/fonts/MChNeoBau-Light.otf') format('opentype');
-  font-weight: 300;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'MCh NeoBau';
-  src: url('/fonts/MChNeoBau-Regular.otf') format('opentype');
+  font-family: 'BkAnbani';
+  src: url('/fonts/BkAnbani-Regular.ttf') format('truetype');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
-}
-
-@font-face {
-  font-family: 'MCh NeoBau';
-  src: url('/fonts/MChNeoBau-Bold.otf') format('opentype');
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'MCh NeoBau';
-  src: url('/fonts/MChNeoBau-Black.otf') format('opentype');
-  font-weight: 900;
-  font-style: normal;
-  font-display: swap;
+  unicode-range: U+10A0-10FF, U+2D00-2D2F;
 }
 
 /*
@@ -67,9 +48,14 @@ html.dark {
     @apply bg-brand-paper font-body text-brand-ink antialiased transition-colors duration-300;
   }
 
-  /* Prefer NeoBau when the site language is Georgian */
+  /* Prefer BkAnbani when the site language is Georgian */
   html[lang='ka'] body {
-    font-family: 'MCh NeoBau', 'Libre Caslon Condensed', Georgia, serif;
+    font-family: 'BkAnbani', 'Libre Caslon Condensed', Georgia, serif;
+  }
+
+  /* Cyrillic-capable serif for Russian */
+  html[lang='ru'] body {
+    font-family: 'Cormorant Garamond', 'Libre Caslon Condensed', Georgia, serif;
   }
 
   :focus-visible {
@@ -92,10 +78,9 @@ html.dark {
     text-wrap: balance;
   }
 
-  .hero-text-shadow {
-    text-shadow:
-      0 1px 2px rgb(0 0 0 / 0.55),
-      0 8px 24px rgb(0 0 0 / 0.35);
+  /* Always Latin for brand phrases that must never be remapped */
+  .font-latin {
+    font-family: 'Libre Caslon Condensed', Georgia, 'Times New Roman', serif;
   }
 }
 

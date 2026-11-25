@@ -1,8 +1,6 @@
 import { useEffect, useId, useState } from 'react'
-import { Link, NavLink } from 'react-router-dom'
-import { siteMeta } from '../data/site'
+import { NavLink } from 'react-router-dom'
 import { usePreferences } from '../context/PreferencesContext'
-import { Button } from './Button'
 import { Logo } from './Logo'
 
 export function Header() {
@@ -65,6 +63,19 @@ export function Header() {
         >
           KA
         </button>
+        <button
+          type="button"
+          onClick={() => setLang('ru')}
+          className={`rounded-full px-2.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] ${
+            lang === 'ru'
+              ? 'bg-brand-primary text-brand-cream'
+              : 'text-brand-ink/70 hover:text-brand-ink'
+          }`}
+          aria-pressed={lang === 'ru'}
+          aria-label={t.langRu}
+        >
+          RU
+        </button>
       </div>
 
       <button
@@ -103,9 +114,6 @@ export function Header() {
 
         <div className="flex items-center gap-2 sm:gap-3">
           <div className="hidden sm:flex">{controls}</div>
-          <Button to={siteMeta.bookPath} size="sm" className="hidden sm:inline-flex">
-            {t.bookCta}
-          </Button>
 
           <button
             type="button"
@@ -154,13 +162,6 @@ export function Header() {
               {item.label}
             </NavLink>
           ))}
-          <Link
-            to={siteMeta.bookPath}
-            className="mt-3 rounded-full bg-brand-primary px-4 py-3 text-center text-xs uppercase tracking-[0.18em] text-brand-cream"
-            onClick={() => setOpen(false)}
-          >
-            {t.bookCta}
-          </Link>
         </nav>
       </div>
     </header>

@@ -39,7 +39,7 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const root = document.documentElement
     root.classList.toggle('dark', theme === 'dark')
-    root.lang = lang === 'ka' ? 'ka' : 'en'
+    root.lang = lang
   }, [theme, lang])
 
   const value = useMemo(
