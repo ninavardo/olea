@@ -20,7 +20,7 @@ export function Home() {
 
   return (
     <>
-      <section className="relative min-h-[88vh] overflow-hidden">
+      <section className="relative min-h-[100svh] overflow-hidden">
         <img
           src={heroImage.src}
           alt={heroImage.alt}
@@ -34,23 +34,23 @@ export function Home() {
           className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/55 to-black/35"
           aria-hidden="true"
         />
-        <div className="relative mx-auto flex min-h-[88vh] max-w-content flex-col justify-end px-5 pb-16 pt-28 md:px-8 md:pb-24">
-          <p className="font-heading text-5xl font-bold leading-[0.95] text-white sm:text-6xl md:text-7xl lg:text-8xl">
+        <div className="relative mx-auto flex min-h-[100svh] max-w-content flex-col justify-end safe-px pb-[max(4rem,env(safe-area-inset-bottom))] pt-28 md:px-8 md:pb-24">
+          <p className="text-balance font-heading text-[2.35rem] font-bold leading-[1.05] text-white sm:text-6xl md:text-7xl lg:text-8xl">
             {hero.line1}
           </p>
-          <p className="mt-2 font-heading text-2xl italic font-normal text-white/95 sm:text-3xl md:text-4xl">
+          <p className="mt-2 font-heading text-xl italic font-normal text-white/95 sm:text-3xl md:text-4xl">
             {hero.line2}
           </p>
-          <p className="mt-6 max-w-md text-base leading-relaxed text-white/90">
+          <p className="mt-5 max-w-md text-base leading-relaxed text-white/90">
             {hero.subline}
           </p>
-          <div className="mt-8 flex flex-wrap items-center gap-4">
+          <div className="mt-8 flex w-full flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
             <Button to="/contact" size="lg">
               {hero.primaryCta}
             </Button>
             <Link
               to="/treatments"
-              className="text-xs uppercase tracking-[0.18em] text-white underline-offset-4 hover:underline"
+              className="touch-target inline-flex items-center justify-center text-center text-xs uppercase tracking-[0.18em] text-white underline-offset-4 hover:underline sm:justify-start"
             >
               {hero.secondaryCta}
             </Link>
@@ -58,8 +58,8 @@ export function Home() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-content px-5 py-20 md:px-8 md:py-28">
-        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+      <section className="mx-auto max-w-content safe-px py-14 md:px-8 md:py-28">
+        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
           <Reveal>
             <div className="overflow-hidden rounded-sm">
               <img
@@ -77,7 +77,7 @@ export function Home() {
             <p className="text-xs uppercase tracking-[0.22em] text-brand-ink/55">
               {t.home.intro.eyebrow}
             </p>
-            <h2 className="mt-3 font-heading text-4xl leading-tight text-brand-ink md:text-5xl">
+            <h2 className="mt-3 font-heading text-3xl leading-tight text-brand-ink sm:text-4xl md:text-5xl">
               {t.home.intro.heading}
             </h2>
             <OliveDivider className="justify-start py-6" />
@@ -93,8 +93,8 @@ export function Home() {
         </div>
       </section>
 
-      <section className="bg-brand-secondary/20 py-20 md:py-28">
-        <div className="mx-auto max-w-content px-5 md:px-8">
+      <section className="bg-brand-secondary/20 py-14 md:py-28">
+        <div className="mx-auto max-w-content safe-px md:px-8">
           <Reveal>
             <SectionHeading
               eyebrow={t.home.ritualsHeading.eyebrow}
@@ -102,7 +102,7 @@ export function Home() {
               subtitle={t.home.ritualsHeading.subtitle}
             />
           </Reveal>
-          <div className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid gap-8 sm:grid-cols-2 sm:gap-10 lg:grid-cols-3">
             {siteMeta.rituals.map((ritual, i) => {
               const copy = t.rituals[ritual.id]
               return (
@@ -120,12 +120,12 @@ export function Home() {
         </div>
       </section>
 
-      <section className="bg-brand-primary px-5 py-20 md:px-8 md:py-28">
+      <section className="bg-brand-primary safe-px py-14 md:px-8 md:py-28">
         <Reveal>
-          <p className="mx-auto max-w-4xl text-center font-heading text-3xl font-medium leading-snug text-brand-cream sm:text-4xl md:text-5xl lg:text-6xl">
+          <p className="mx-auto max-w-4xl text-balance text-center font-heading text-[1.65rem] font-medium leading-snug text-brand-cream sm:text-4xl md:text-5xl lg:text-6xl">
             {t.home.statement}
           </p>
-          <div className="mt-10 flex justify-center">
+          <div className="mt-8 flex justify-center sm:mt-10">
             <Button
               to="/contact"
               className="!bg-brand-cream !text-brand-primary hover:!bg-brand-secondary hover:!text-brand-ink"
@@ -136,23 +136,23 @@ export function Home() {
         </Reveal>
       </section>
 
-      <section className="mx-auto max-w-content px-5 py-20 md:px-8 md:py-28">
+      <section className="mx-auto max-w-content safe-px py-14 md:px-8 md:py-28">
         <Reveal>
-          <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+          <div className="mb-8 flex flex-col gap-4 sm:mb-10 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
             <SectionHeading
               eyebrow={t.home.galleryHeading.eyebrow}
               title={t.home.galleryHeading.title}
             />
             <Link
               to="/gallery"
-              className="text-xs uppercase tracking-[0.18em] text-brand-primary underline-offset-4 hover:underline"
+              className="touch-target inline-flex items-center text-xs uppercase tracking-[0.18em] text-brand-primary underline-offset-4 hover:underline"
             >
               {t.home.galleryHeading.linkLabel}
             </Link>
           </div>
         </Reveal>
         <Reveal>
-          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5 md:gap-4">
+          <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 md:grid-cols-5 md:gap-4">
             {siteMeta.homeGalleryImages.map((image, index) => (
               <li
                 key={`${image.src}-${index}`}
@@ -176,14 +176,14 @@ export function Home() {
         </Reveal>
       </section>
 
-      <section className="bg-brand-paper py-20 md:py-28">
-        <div className="mx-auto max-w-content px-5 md:px-8">
+      <section className="bg-brand-paper py-14 md:py-28">
+        <div className="mx-auto max-w-content safe-px md:px-8">
           <Reveal>
             <SectionHeading
               eyebrow={t.home.testimonialsHeading.eyebrow}
               title={t.home.testimonialsHeading.title}
               align="center"
-              className="mb-12"
+              className="mb-10 md:mb-12"
             />
           </Reveal>
           <Reveal>
@@ -192,14 +192,14 @@ export function Home() {
         </div>
       </section>
 
-      <section className="border-y border-brand-ink/5 bg-brand-secondary/15 py-20 md:py-24">
-        <div className="mx-auto max-w-content px-5 md:px-8">
+      <section className="border-y border-brand-ink/5 bg-brand-secondary/15 py-14 md:py-24">
+        <div className="mx-auto max-w-content safe-px md:px-8">
           <Reveal>
             <SectionHeading
               eyebrow={t.home.instagramHeading.eyebrow}
               title={t.home.instagramHeading.title}
               align="center"
-              className="mb-10"
+              className="mb-8 md:mb-10"
             />
           </Reveal>
           <Reveal>
@@ -208,8 +208,8 @@ export function Home() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-content px-5 py-20 md:px-8 md:py-28">
-        <div className="grid gap-12 lg:grid-cols-2">
+      <section className="mx-auto max-w-content safe-px py-14 md:px-8 md:py-28">
+        <div className="grid gap-10 lg:grid-cols-2 lg:gap-12">
           <Reveal>
             <SectionHeading
               eyebrow={t.home.visitHeading.eyebrow}
@@ -219,7 +219,10 @@ export function Home() {
               <p>{t.contact.addressLine1}</p>
               <p>{t.contact.addressLine2}</p>
               <p className="mt-4">
-                <a href={siteMeta.contact.phoneHref} className="hover:text-brand-primary">
+                <a
+                  href={siteMeta.contact.phoneHref}
+                  className="touch-target inline-flex items-center text-lg font-medium text-brand-ink hover:text-brand-primary"
+                >
                   {siteMeta.contact.phoneDisplay}
                 </a>
               </p>
@@ -228,7 +231,7 @@ export function Home() {
               {t.contact.hours.map((row) => (
                 <li
                   key={row.days}
-                  className="flex justify-between gap-4 border-b border-brand-ink/10 py-2"
+                  className="flex justify-between gap-4 border-b border-brand-ink/10 py-2.5"
                 >
                   <span>{row.days}</span>
                   <span>{row.time}</span>

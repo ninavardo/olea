@@ -14,7 +14,7 @@ export function About() {
 
   return (
     <div>
-      <section className="mx-auto max-w-content px-5 py-16 md:px-8 md:py-24">
+      <section className="mx-auto max-w-content safe-px py-12 md:px-8 md:py-24">
         <Reveal>
           <SectionHeading
             eyebrow="Olea"
@@ -49,8 +49,8 @@ export function About() {
         </div>
       </section>
 
-      <section className="bg-brand-secondary/20 py-20 md:py-24">
-        <div className="mx-auto max-w-content px-5 md:px-8">
+      <section className="bg-brand-secondary/20 py-14 md:py-24">
+        <div className="mx-auto max-w-content safe-px md:px-8">
           <Reveal>
             <SectionHeading
               eyebrow="-"

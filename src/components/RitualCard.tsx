@@ -23,7 +23,9 @@ export function RitualCard({ to, name, image, priority = false }: Props) {
             className="aspect-[4/5] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
           />
         </div>
-        <h3 className="mt-5 font-heading text-2xl text-brand-ink">{name}</h3>
+        <h3 className="mt-4 font-heading text-xl leading-snug text-brand-ink sm:mt-5 sm:text-2xl">
+          {name}
+        </h3>
       </Link>
     </article>
   )

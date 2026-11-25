@@ -45,19 +45,19 @@ export function Contact() {
   }
 
   return (
-    <div className="mx-auto max-w-content px-5 py-16 md:px-8 md:py-24">
+    <div className="mx-auto max-w-content safe-px py-12 md:px-8 md:py-24">
       <Reveal>
         <SectionHeading
           eyebrow="Olea"
           title={t.contactPage.title}
           subtitle={t.contactPage.intro}
-          className="mb-12"
+          className="mb-10 md:mb-12"
         />
       </Reveal>
 
-      <div className="grid gap-14 lg:grid-cols-2">
+      <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
         <Reveal>
-          <div className="space-y-6 text-sm leading-relaxed text-brand-ink/70">
+          <div className="space-y-5 text-sm leading-relaxed text-brand-ink/70 sm:space-y-6">
             <address className="not-italic">
               <p className="font-heading text-2xl text-brand-ink">
                 {t.contactPage.studio}
@@ -66,25 +66,29 @@ export function Contact() {
               <p>{t.contact.addressLine2}</p>
             </address>
             <p>
-              <a href={siteMeta.contact.phoneHref} className="hover:text-brand-primary">
+              <a
+                href={siteMeta.contact.phoneHref}
+                className="touch-target inline-flex items-center text-lg font-medium text-brand-ink hover:text-brand-primary"
+              >
                 {siteMeta.contact.phoneDisplay}
               </a>
             </p>
+            <p>{t.contactPage.dmHint}</p>
             <ul className="max-w-sm space-y-2 border-t border-brand-ink/10 pt-6">
               {t.contact.hours.map((row) => (
-                <li key={row.days} className="flex justify-between gap-4">
+                <li key={row.days} className="flex justify-between gap-4 py-1">
                   <span>{row.days}</span>
                   <span>{row.time}</span>
                 </li>
               ))}
             </ul>
             <p className="text-sm text-brand-accent">★ {t.contact.ratingLabel}</p>
-            <div className="flex flex-wrap gap-4 pt-2">
+            <div className="flex flex-wrap gap-3 pt-2 sm:gap-4">
               <a
                 href={siteMeta.social.instagram.href}
                 target="_blank"
                 rel="noreferrer"
-                className="text-xs uppercase tracking-[0.16em] text-brand-primary underline-offset-4 hover:underline"
+                className="touch-target inline-flex items-center text-xs uppercase tracking-[0.16em] text-brand-primary underline-offset-4 hover:underline"
               >
                 {t.social.instagram}
               </a>
@@ -92,7 +96,7 @@ export function Contact() {
                 href={siteMeta.social.facebook.href}
                 target="_blank"
                 rel="noreferrer"
-                className="text-xs uppercase tracking-[0.16em] text-brand-primary underline-offset-4 hover:underline"
+                className="touch-target inline-flex items-center text-xs uppercase tracking-[0.16em] text-brand-primary underline-offset-4 hover:underline"
               >
                 {t.social.facebook}
               </a>
@@ -124,7 +128,7 @@ export function Contact() {
             <form
               onSubmit={onSubmit}
               noValidate
-              className="rounded-sm border border-brand-ink/10 bg-brand-paper px-6 py-8 shadow-soft sm:px-8"
+              className="rounded-sm border border-brand-ink/10 bg-brand-paper px-4 py-6 shadow-soft sm:px-8 sm:py-8"
             >
               <h2 className="font-heading text-2xl text-brand-ink">
                 {t.contactPage.writeToUs}
@@ -143,8 +147,9 @@ export function Contact() {
                     id="contact-name"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="mt-2 w-full rounded-sm border border-brand-ink/15 bg-brand-paper px-4 py-3 text-sm"
+                    className="mt-2 w-full rounded-sm border border-brand-ink/15 bg-brand-paper px-4 py-3.5"
                     autoComplete="name"
+                    enterKeyHint="next"
                     aria-invalid={Boolean(errors.name)}
                   />
                   {errors.name ? (
@@ -162,10 +167,12 @@ export function Contact() {
                   <input
                     id="contact-email"
                     type="email"
+                    inputMode="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="mt-2 w-full rounded-sm border border-brand-ink/15 bg-brand-paper px-4 py-3 text-sm"
+                    className="mt-2 w-full rounded-sm border border-brand-ink/15 bg-brand-paper px-4 py-3.5"
                     autoComplete="email"
+                    enterKeyHint="next"
                     aria-invalid={Boolean(errors.email)}
                   />
                   {errors.email ? (
@@ -185,7 +192,8 @@ export function Contact() {
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     rows={5}
-                    className="mt-2 w-full rounded-sm border border-brand-ink/15 bg-brand-paper px-4 py-3 text-sm"
+                    className="mt-2 w-full resize-y rounded-sm border border-brand-ink/15 bg-brand-paper px-4 py-3.5"
+                    enterKeyHint="send"
                     aria-invalid={Boolean(errors.message)}
                   />
                   {errors.message ? (
@@ -195,7 +203,9 @@ export function Contact() {
               </div>
 
               <div className="mt-8">
-                <Button type="submit">{t.contactPage.send}</Button>
+                <Button type="submit" size="lg" className="w-full sm:w-auto">
+                  {t.contactPage.send}
+                </Button>
               </div>
             </form>
           )}

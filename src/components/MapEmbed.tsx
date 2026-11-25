@@ -20,10 +20,12 @@ export function MapEmbed({ className = '' }: Props) {
           <button
             type="button"
             onClick={() => setLoaded(true)}
-            className="flex aspect-[16/10] w-full flex-col items-center justify-center gap-3 px-6 text-center"
+            className="flex min-h-[14rem] w-full flex-col items-center justify-center gap-3 px-5 py-10 text-center touch-target sm:aspect-[16/10] sm:min-h-0 sm:py-0"
           >
             <span className="font-heading text-2xl text-brand-ink">{t.map.title}</span>
-            <span className="text-sm text-brand-ink/60">{t.map.loadHint}</span>
+            <span className="max-w-xs text-sm leading-relaxed text-brand-ink/60">
+              {t.map.loadHint}
+            </span>
           </button>
         ) : (
           <iframe
@@ -31,7 +33,7 @@ export function MapEmbed({ className = '' }: Props) {
             src={embedSrc}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
-            className="aspect-[16/10] w-full grayscale transition-[filter] duration-500 group-hover:grayscale-0 dark:opacity-90"
+            className="aspect-[4/3] w-full grayscale transition-[filter] duration-500 group-hover:grayscale-0 dark:opacity-90 sm:aspect-[16/10]"
             allowFullScreen
           />
         )}
@@ -41,7 +43,7 @@ export function MapEmbed({ className = '' }: Props) {
           href={directionsHref}
           target="_blank"
           rel="noreferrer"
-          className="text-xs uppercase tracking-[0.16em] text-brand-primary underline-offset-4 hover:underline"
+          className="touch-target inline-flex items-center text-xs uppercase tracking-[0.16em] text-brand-primary underline-offset-4 hover:underline"
         >
           {t.map.directions}
         </a>

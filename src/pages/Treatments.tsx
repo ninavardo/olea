@@ -21,7 +21,7 @@ export function Treatments() {
   }, [location.hash])
 
   return (
-    <div className="mx-auto max-w-content px-5 py-16 md:px-8 md:py-24">
+    <div className="mx-auto max-w-content safe-px py-12 md:px-8 md:py-24">
       <Reveal>
         <SectionHeading
           eyebrow={t.treatmentsPage.eyebrow}
@@ -30,12 +30,12 @@ export function Treatments() {
         />
       </Reveal>
 
-      <div className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-10 grid gap-8 sm:mt-14 sm:grid-cols-2 sm:gap-10 lg:grid-cols-3">
         {siteMeta.rituals.map((ritual, i) => {
           const copy = t.rituals[ritual.id]
           return (
             <Reveal key={ritual.id} delayMs={i * 60}>
-              <div id={ritual.id} className="scroll-mt-28">
+              <div id={ritual.id} className="scroll-mt-24">
                 <RitualCard
                   to={`/treatments#${ritual.id}`}
                   name={copy.name}
@@ -49,8 +49,8 @@ export function Treatments() {
       </div>
 
       <Reveal>
-        <div className="mt-20 rounded-sm bg-brand-primary px-8 py-12 text-center">
-          <p className="font-heading text-3xl text-brand-cream">
+        <div className="mt-14 rounded-sm bg-brand-primary px-5 py-10 text-center sm:mt-20 sm:px-8 sm:py-12">
+          <p className="font-heading text-2xl text-brand-cream sm:text-3xl">
             {t.treatmentsPage.readyTitle}
           </p>
           <div className="mt-6 flex justify-center">

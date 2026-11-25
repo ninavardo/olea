@@ -19,7 +19,7 @@ export function Testimonials() {
             {items[active].name}
           </footer>
         </blockquote>
-        <div className="mt-4 flex justify-center gap-2" role="tablist" aria-label="Testimonials">
+        <div className="mt-4 flex justify-center gap-1" role="tablist" aria-label="Testimonials">
           {items.map((item, i) => (
             <button
               key={item.id}
@@ -28,10 +28,14 @@ export function Testimonials() {
               aria-selected={i === active}
               aria-label={`Show testimonial ${i + 1}`}
               onClick={() => setActive(i)}
-              className={`h-2.5 w-2.5 rounded-full transition-colors ${
-                i === active ? 'bg-brand-primary' : 'bg-brand-ink/20'
-              }`}
-            />
+              className="touch-target inline-flex items-center justify-center"
+            >
+              <span
+                className={`h-2.5 w-2.5 rounded-full transition-colors ${
+                  i === active ? 'bg-brand-primary' : 'bg-brand-ink/20'
+                }`}
+              />
+            </button>
           ))}
         </div>
       </div>

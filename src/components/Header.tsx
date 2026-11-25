@@ -30,58 +30,38 @@ export function Header() {
         : 'text-brand-ink/70 hover:text-brand-primary'
     }`
 
+  const langBtn = (code: 'en' | 'ka' | 'ru', label: string, aria: string) => (
+    <button
+      type="button"
+      onClick={() => setLang(code)}
+      className={`touch-target inline-flex min-h-9 min-w-9 items-center justify-center rounded-full px-2.5 text-[11px] font-semibold uppercase tracking-[0.1em] ${
+        lang === code
+          ? 'bg-brand-primary text-brand-cream'
+          : 'text-brand-ink/70 hover:text-brand-ink'
+      }`}
+      aria-pressed={lang === code}
+      aria-label={aria}
+    >
+      {label}
+    </button>
+  )
+
   const controls = (
-    <div className="flex items-center gap-2">
+    <div className="flex items-center gap-1.5 sm:gap-2">
       <div
         className="flex rounded-full border border-brand-ink/15 p-0.5"
         role="group"
         aria-label="Language"
       >
-        <button
-          type="button"
-          onClick={() => setLang('en')}
-          className={`rounded-full px-2.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] ${
-            lang === 'en'
-              ? 'bg-brand-primary text-brand-cream'
-              : 'text-brand-ink/70 hover:text-brand-ink'
-          }`}
-          aria-pressed={lang === 'en'}
-          aria-label={t.langEn}
-        >
-          EN
-        </button>
-        <button
-          type="button"
-          onClick={() => setLang('ka')}
-          className={`rounded-full px-2.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] ${
-            lang === 'ka'
-              ? 'bg-brand-primary text-brand-cream'
-              : 'text-brand-ink/70 hover:text-brand-ink'
-          }`}
-          aria-pressed={lang === 'ka'}
-          aria-label={t.langKa}
-        >
-          KA
-        </button>
-        <button
-          type="button"
-          onClick={() => setLang('ru')}
-          className={`rounded-full px-2.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] ${
-            lang === 'ru'
-              ? 'bg-brand-primary text-brand-cream'
-              : 'text-brand-ink/70 hover:text-brand-ink'
-          }`}
-          aria-pressed={lang === 'ru'}
-          aria-label={t.langRu}
-        >
-          RU
-        </button>
+        {langBtn('en', 'EN', t.langEn)}
+        {langBtn('ka', 'KA', t.langKa)}
+        {langBtn('ru', 'RU', t.langRu)}
       </div>
 
       <button
         type="button"
         onClick={toggleTheme}
-        className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-brand-ink/15 text-brand-ink transition-colors hover:border-brand-primary hover:text-brand-primary"
+        className="touch-target inline-flex h-10 w-10 items-center justify-center rounded-full border border-brand-ink/15 text-brand-ink transition-colors hover:border-brand-primary hover:text-brand-primary"
         aria-label={theme === 'light' ? t.themeDark : t.themeLight}
         title={theme === 'light' ? t.themeDark : t.themeLight}
       >
@@ -100,9 +80,9 @@ export function Header() {
   )
 
   return (
-    <header className="sticky top-0 z-50 border-b border-brand-ink/5 bg-brand-paper/90 backdrop-blur-md">
-      <div className="mx-auto flex max-w-content items-center justify-between gap-3 px-5 py-3 md:px-8">
-        <Logo />
+    <header className="sticky top-0 z-50 border-b border-brand-ink/5 bg-brand-paper/95 pt-[env(safe-area-inset-top)] backdrop-blur-md">
+      <div className="mx-auto flex max-w-content items-center justify-between gap-2 safe-px py-2.5 md:px-8 md:py-3">
+        <Logo className="shrink-0" />
 
         <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary">
           {t.nav.map((item) => (
@@ -112,12 +92,12 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2 sm:gap-3">
-          <div className="hidden sm:flex">{controls}</div>
+        <div className="flex items-center gap-1.5 sm:gap-3">
+          <div className="hidden min-[420px]:flex">{controls}</div>
 
           <button
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-brand-ink/15 text-brand-ink lg:hidden"
+            className="touch-target inline-flex h-11 w-11 items-center justify-center rounded-full border border-brand-ink/15 text-brand-ink lg:hidden"
             aria-expanded={open}
             aria-controls={menuId}
             aria-label={open ? 'Close menu' : 'Open menu'}
@@ -148,15 +128,15 @@ export function Header() {
         }`}
       >
         <nav
-          className="mx-auto flex max-w-content flex-col gap-1 px-5 py-6"
+          className="mx-auto flex max-w-content flex-col gap-1 safe-px py-5 safe-pb md:px-8"
           aria-label="Mobile"
         >
-          <div className="mb-4 flex sm:hidden">{controls}</div>
+          <div className="mb-4 flex min-[420px]:hidden">{controls}</div>
           {t.nav.map((item) => (
             <NavLink
               key={item.to}
               to={item.to}
-              className="rounded-lg px-3 py-3 text-sm uppercase tracking-[0.16em] text-brand-ink hover:bg-brand-secondary/40"
+              className="touch-target flex items-center rounded-lg px-3 py-3.5 text-sm uppercase tracking-[0.16em] text-brand-ink hover:bg-brand-secondary/40"
               onClick={() => setOpen(false)}
             >
               {item.label}

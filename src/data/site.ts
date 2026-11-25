@@ -107,6 +107,7 @@ type Copy = {
     title: string
     intro: string
     studio: string
+    dmHint: string
     writeToUs: string
     formNote: string
     name: string
@@ -223,7 +224,7 @@ const en: Copy = {
       id: 't2',
       quote:
         'Laser sessions are quick and professional. They explained everything before we started - no pressure, just good work.',
-      name: 'Ana K.',
+      name: 'ANA.D',
     },
     {
       id: 't3',
@@ -262,6 +263,7 @@ const en: Copy = {
     title: 'Contact',
     intro: 'Write to us, call, or visit the studio on Kaspi Street.',
     studio: 'Studio',
+    dmHint: 'Or DM us on Instagram or Facebook.',
     writeToUs: 'Write to us',
     formNote:
       'This form stays on your device. For a real message, call 577 65 22 44.',
@@ -407,7 +409,7 @@ const ka: Copy = {
       id: 't2',
       quote:
         'ლაზერული ეპილაციის პროცედურები სწრაფად და პროფესიონალურად ტარდება. პროცედურის დაწყებამდე ყველაფერი დეტალურად ამიხსნეს - ზედმეტი დაძაბულობის გარეშე, უბრალოდ ხარისხიანი მომსახურება.',
-      name: 'Ana K.',
+      name: 'ANA.D',
     },
     {
       id: 't3',
@@ -446,6 +448,7 @@ const ka: Copy = {
     title: 'კონტაქტი',
     intro: 'მოგვწერეთ, დაგვირეკეთ ან გვეწვიეთ კასპის ქუჩაზე.',
     studio: 'სტუდია',
+    dmHint: 'ან მოგვწერეთ Instagram-ზე ან Facebook-ზე.',
     writeToUs: 'მოგვწერეთ',
     formNote:
       'ეს ფორმა მხოლოდ თქვენს მოწყობილობაზე რჩება. რეალური შეტყობინებისთვის დაგვირეკეთ: 577 65 22 44.',
@@ -470,8 +473,8 @@ const ka: Copy = {
     intro: 'სტუდიის გარემო - მანიკიური, წარბები, კანის მოვლა, მასაჟი და Olea-ს მშვიდი განწყობა.',
   },
   map: {
-    title: 'რუკა',
-    loadHint: 'დააჭირეთ რუკის ჩასატვირთად - კასპის ქუჩა 3ბ, თბილისი',
+    title: 'რუქა',
+    loadHint: 'დააჭირეთ რუქის ჩასატვირთად - კასპის ქუჩა 3ბ, თბილისი',
     directions: 'მარშრუტის ნახვა',
   },
   footer: {
@@ -590,7 +593,7 @@ const ru: Copy = {
       id: 't2',
       quote:
         'Лазерные процедуры быстрые и профессиональные. Всё объяснили заранее - без давления, просто хорошая работа.',
-      name: 'Анна К.',
+      name: 'ANA.D',
     },
     {
       id: 't3',
@@ -629,6 +632,7 @@ const ru: Copy = {
     title: 'Контакты',
     intro: 'Напишите нам, позвоните или приходите в студию на улице Каспи.',
     studio: 'Студия',
+    dmHint: 'Или напишите нам в Instagram или Facebook.',
     writeToUs: 'Напишите нам',
     formNote:
       'Эта форма остаётся на вашем устройстве. Для реального сообщения позвоните: 577 65 22 44.',

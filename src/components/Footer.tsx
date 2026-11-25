@@ -27,8 +27,8 @@ export function Footer() {
 
   return (
     <footer className="border-t border-brand-ink/10 bg-brand-secondary/30">
-      <div className="mx-auto max-w-content px-5 py-16 md:px-8">
-        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-3">
+      <div className="mx-auto max-w-content safe-px py-12 safe-pb md:px-8 md:py-16">
+        <div className="grid gap-10 md:grid-cols-2 md:gap-12 lg:grid-cols-3">
           <div>
             <Logo />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-brand-ink/70">
@@ -43,7 +43,10 @@ export function Footer() {
               <p>{t.contact.addressLine1}</p>
               <p>{t.contact.addressLine2}</p>
               <p className="mt-3">
-                <a href={siteMeta.contact.phoneHref} className="hover:text-brand-primary">
+                <a
+                  href={siteMeta.contact.phoneHref}
+                  className="touch-target inline-flex items-center text-base font-medium text-brand-ink hover:text-brand-primary"
+                >
                   {siteMeta.contact.phoneDisplay}
                 </a>
               </p>
@@ -63,12 +66,12 @@ export function Footer() {
 
           <div>
             <h3 className="font-heading text-lg text-brand-ink">{t.footer.explore}</h3>
-            <ul className="mt-4 space-y-2">
+            <ul className="mt-4 space-y-1">
               {t.footer.quickLinks.map((link) => (
                 <li key={link.to}>
                   <Link
                     to={link.to}
-                    className="text-sm text-brand-ink/70 transition-colors hover:text-brand-primary"
+                    className="touch-target inline-flex items-center text-sm text-brand-ink/70 transition-colors hover:text-brand-primary"
                   >
                     {link.label}
                   </Link>
@@ -80,7 +83,7 @@ export function Footer() {
                 href={siteMeta.social.instagram.href}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-brand-ink/15 text-brand-ink transition-colors hover:border-brand-primary hover:text-brand-primary"
+                className="touch-target inline-flex h-11 w-11 items-center justify-center rounded-full border border-brand-ink/15 text-brand-ink transition-colors hover:border-brand-primary hover:text-brand-primary"
                 aria-label={t.social.instagram}
               >
                 <InstagramIcon />
@@ -89,7 +92,7 @@ export function Footer() {
                 href={siteMeta.social.facebook.href}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-brand-ink/15 text-brand-ink transition-colors hover:border-brand-primary hover:text-brand-primary"
+                className="touch-target inline-flex h-11 w-11 items-center justify-center rounded-full border border-brand-ink/15 text-brand-ink transition-colors hover:border-brand-primary hover:text-brand-primary"
                 aria-label={t.social.facebook}
               >
                 <FacebookIcon />
@@ -98,7 +101,7 @@ export function Footer() {
           </div>
         </div>
 
-        <p className="mt-14 border-t border-brand-ink/10 pt-6 text-center text-xs text-brand-ink/50">
+        <p className="mt-12 border-t border-brand-ink/10 pt-6 text-center text-xs leading-relaxed text-brand-ink/50 md:mt-14">
           {t.footer.copyright}
         </p>
       </div>

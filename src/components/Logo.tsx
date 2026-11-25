@@ -10,9 +10,9 @@ type Props = {
 
 export function Logo({ className = '', to = '/', size = 'md' }: Props) {
   const heights = {
-    sm: 'h-10 sm:h-11',
-    md: 'h-12 sm:h-14',
-    lg: 'h-16 sm:h-20',
+    sm: 'h-9 sm:h-11',
+    md: 'h-10 sm:h-14',
+    lg: 'h-14 sm:h-20',
   }
 
   const img = (

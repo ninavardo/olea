@@ -22,13 +22,13 @@ export function Gallery() {
   }, [images.length])
 
   return (
-    <div className="mx-auto max-w-content px-5 py-16 md:px-8 md:py-24">
+    <div className="mx-auto max-w-content safe-px py-12 md:px-8 md:py-24">
       <Reveal>
         <SectionHeading
           eyebrow={t.galleryPage.eyebrow}
           title={t.galleryPage.title}
           subtitle={t.galleryPage.intro}
-          className="mb-12"
+          className="mb-8 md:mb-12"
         />
       </Reveal>
       <Reveal>

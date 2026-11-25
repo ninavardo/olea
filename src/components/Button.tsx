@@ -33,13 +33,13 @@ const variants: Record<Variant, string> = {
 }
 
 const sizes: Record<Size, string> = {
-  sm: 'px-4 py-2 text-xs tracking-[0.14em]',
-  md: 'px-6 py-3 text-xs tracking-[0.16em]',
-  lg: 'px-8 py-3.5 text-sm tracking-[0.18em]',
+  sm: 'min-h-10 px-4 py-2 text-xs tracking-[0.14em]',
+  md: 'min-h-11 px-6 py-3 text-xs tracking-[0.16em]',
+  lg: 'min-h-12 px-8 py-3.5 text-sm tracking-[0.18em]',
 }
 
 const base =
-  'inline-flex items-center justify-center rounded-full font-body font-medium uppercase transition-colors duration-300 disabled:cursor-not-allowed disabled:opacity-50'
+  'inline-flex w-full items-center justify-center rounded-full font-body font-medium uppercase transition-colors duration-300 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto'
 
 export function Button(props: ButtonAsButton | ButtonAsLink) {
   const {

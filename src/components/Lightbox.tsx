@@ -36,7 +36,7 @@ export function Lightbox({ images, index, onClose, onPrev, onNext }: Props) {
 
   return (
     <div
-      className="fixed inset-0 z-[80] flex items-center justify-center bg-brand-ink/90 p-4"
+      className="fixed inset-0 z-[80] flex items-center justify-center bg-brand-ink/90 p-3 pt-[max(0.75rem,env(safe-area-inset-top))] pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-label="Image lightbox"
@@ -49,9 +49,9 @@ export function Lightbox({ images, index, onClose, onPrev, onNext }: Props) {
         <img
           src={image.src}
           alt={image.alt}
-          className="max-h-[80vh] w-auto max-w-full rounded-sm object-contain"
+          className="max-h-[70svh] w-auto max-w-full rounded-sm object-contain sm:max-h-[80vh]"
         />
-        <p className="mt-4 max-w-xl text-center text-sm text-brand-paper/80">
+        <p className="mt-4 max-w-xl px-2 text-center text-sm text-brand-paper/80">
           {image.alt}
         </p>
         <p className="mt-1 text-xs uppercase tracking-[0.16em] text-brand-paper/50">
@@ -62,7 +62,7 @@ export function Lightbox({ images, index, onClose, onPrev, onNext }: Props) {
           ref={closeRef}
           type="button"
           onClick={onClose}
-          className="absolute right-0 top-0 rounded-full bg-brand-paper/10 px-3 py-2 text-xs uppercase tracking-[0.14em] text-brand-paper hover:bg-brand-paper/20"
+          className="touch-target absolute right-1 top-1 rounded-full bg-brand-paper/15 px-4 text-xs uppercase tracking-[0.14em] text-brand-paper hover:bg-brand-paper/25 sm:right-0 sm:top-0"
         >
           Close
         </button>
@@ -70,7 +70,7 @@ export function Lightbox({ images, index, onClose, onPrev, onNext }: Props) {
         <button
           type="button"
           onClick={onPrev}
-          className="absolute left-0 top-1/2 -translate-y-1/2 rounded-full bg-brand-paper/10 px-3 py-3 text-brand-paper hover:bg-brand-paper/20"
+          className="touch-target absolute left-1 top-1/2 flex -translate-y-1/2 items-center justify-center rounded-full bg-brand-paper/15 px-4 text-brand-paper hover:bg-brand-paper/25 sm:left-0"
           aria-label="Previous image"
         >
           ←
@@ -78,7 +78,7 @@ export function Lightbox({ images, index, onClose, onPrev, onNext }: Props) {
         <button
           type="button"
           onClick={onNext}
-          className="absolute right-0 top-1/2 -translate-y-1/2 rounded-full bg-brand-paper/10 px-3 py-3 text-brand-paper hover:bg-brand-paper/20"
+          className="touch-target absolute right-1 top-1/2 flex -translate-y-1/2 items-center justify-center rounded-full bg-brand-paper/15 px-4 text-brand-paper hover:bg-brand-paper/25 sm:right-0"
           aria-label="Next image"
         >
           →
