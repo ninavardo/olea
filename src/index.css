@@ -4,16 +4,21 @@
 
 /*
   BkAnbani - Georgian only.
-  unicode-range keeps Latin brand text (e.g. Aesthetic & Beauty) on Libre Caslon,
-  so BkAnbani cannot remap Latin letters into fake Georgian glyphs.
+  The original file draws Georgian on Latin keys; BkAnbani-Unicode is rebuilt by
+  scripts/build-georgian-font.py so real Georgian text (ა-ჰ) uses its glyphs,
+  with outlines thinned for readability. Digits and punctuation are not in the
+  font and fall back to Libre Caslon. The weight range stops browsers from
+  faking bold on top of an already heavy face.
 */
 @font-face {
   font-family: 'BkAnbani';
-  src: url('/fonts/BkAnbani-Regular.ttf') format('truetype');
-  font-weight: 400;
+  src:
+    url('/fonts/BkAnbani-Unicode.woff2') format('woff2'),
+    url('/fonts/BkAnbani-Unicode.ttf') format('truetype');
+  font-weight: 100 900;
   font-style: normal;
   font-display: swap;
-  unicode-range: U+10A0-10FF, U+2D00-2D2F;
+  unicode-range: U+10D0-10FF, U+1C90-1CBF;
 }
 
 /*
@@ -57,6 +62,7 @@ html.dark {
   /* Prefer BkAnbani when the site language is Georgian */
   html[lang='ka'] body {
     font-family: 'BkAnbani', 'Libre Caslon Condensed', Georgia, serif;
+    font-synthesis: none;
   }
 
   /* Cyrillic-capable serif for Russian */
